@@ -3,8 +3,8 @@
  *
  * Each check is a SPARQL ASK query: true means a violation exists.
  * These are SPARQL translations of rules V1–V4 in shapes/validation.ttl.
- * No SHACL engine ships in @worlds/sdk 0.9.0, @wazoo/sparql-engine 0.4.4, or
- * @wazoo/reasoner 0.4.0 (checked 2026-11-06), so the shape is the
+ * No SHACL engine ships in @worlds/sdk 0.11.1, @wazoo/sparql-engine 0.5.6, or
+ * @wazoo/reasoner 0.4.3 (checked 2026-12-02), so the shape is the
  * specification and these ASK queries are what is actually executed.
  * See "What it does not do yet" in README.md for what this translation
  * cannot express.

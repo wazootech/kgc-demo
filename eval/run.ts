@@ -94,8 +94,8 @@ these numbers (the retraction timestamp and elapsed time will differ).
   another agent, or in another session, is not in this log and would not
   be found by it.
 - Validation is SPARQL ASK checks (src/validate.ts), not a SHACL engine.
-  No SHACL engine ships in @worlds/sdk 0.9.0, @wazoo/sparql-engine 0.4.4,
-  or @wazoo/reasoner 0.4.0. See "What it does not do yet" in README.md.
+  No SHACL engine ships in @worlds/sdk 0.11.1, @wazoo/sparql-engine 0.5.6,
+  or @wazoo/reasoner 0.4.3. See "What it does not do yet" in README.md.
 `;
 
   await writeFile(RESULTS_URL, results);

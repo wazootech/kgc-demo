@@ -1,7 +1,7 @@
 /**
  * runScenario runs the KGC 2027 demo end to end against the real Worlds
- * stack: createMemoryWorldsSdk from jsr:@worlds/sdk@0.9.0, backed by the
- * Wazoo SPARQL engine from jsr:@wazoo/sparql-engine@0.4.4.
+ * stack: createMemoryWorldsSdk from jsr:@worlds/sdk@0.11.1, backed by the
+ * Wazoo SPARQL engine from jsr:@wazoo/sparql-engine@0.5.6.
  *
  * Five steps, in order:
  * 1. Ask — answer two compatibility questions from the seeded World.
