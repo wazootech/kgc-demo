@@ -4,8 +4,8 @@ Measured by running `bun run eval` on this machine. Every number
 below comes from that run; none is hand-written. Re-run it to reproduce
 these numbers (the retraction timestamp and elapsed time will differ).
 
-- Run at: 2026-11-07T08:00:23.531Z
-- Scenario wall time: 80 ms (single run on this machine;
+- Run at: 2026-12-02T08:53:55.232Z
+- Scenario wall time: 52 ms (single run on this machine;
   not a benchmark — no warmup, no repetition, no comparison)
 - SPARQL queries run: 15
 
@@ -48,5 +48,5 @@ these numbers (the retraction timestamp and elapsed time will differ).
   another agent, or in another session, is not in this log and would not
   be found by it.
 - Validation is SPARQL ASK checks (src/validate.ts), not a SHACL engine.
-  No SHACL engine ships in @worlds/sdk 0.9.0, @wazoo/sparql-engine 0.4.4,
-  or @wazoo/reasoner 0.4.0. See "What it does not do yet" in README.md.
+  No SHACL engine ships in @worlds/sdk 0.11.1, @wazoo/sparql-engine 0.5.6,
+  or @wazoo/reasoner 0.4.3. See "What it does not do yet" in README.md.

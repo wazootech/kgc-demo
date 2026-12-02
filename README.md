@@ -124,20 +124,20 @@ Tests: 5 passed, 0 failed (`bun run test`).
 
 ## Built on
 
-- [`@worlds/sdk@0.9.0`](https://github.com/wazootech/worlds-sdk-ts)
+- [`@worlds/sdk@0.11.1`](https://github.com/wazootech/worlds-sdk-ts)
   (`createMemoryWorldsSdk` — in-memory Worlds SDK: quad store + search
   - SPARQL over one shared store), MIT.
-- [`@wazoo/sparql-engine@0.4.4`](https://github.com/wazootech/sparql-engine)
+- [`@wazoo/sparql-engine@0.5.6`](https://github.com/wazootech/sparql-engine)
   (SPARQL 1.1 & 1.2 query and update engine), MIT.
-- [`@wazoo/reasoner@0.4.0`](https://github.com/wazootech/reasoner) was checked
+- [`@wazoo/reasoner@0.4.3`](https://github.com/wazootech/reasoner) was checked
   for validation support and does not provide it (OWL 2 RL materialization
   only). It is not a dependency of this demo.
 
 ## What it does not do yet
 
 - **There is no SHACL engine in this stack.** No SHACL validator ships in
-  `@worlds/sdk` 0.9.0, `@wazoo/sparql-engine` 0.4.4, or `@wazoo/reasoner` 0.4.0
-  (checked by searching all three public repos, 2026-11-06).
+  `@worlds/sdk` 0.11.1, `@wazoo/sparql-engine` 0.5.6, or `@wazoo/reasoner` 0.4.3
+  (checked by searching all three public repos, 2026-12-02).
   `shapes/validation.ttl` is the agreed rule written in SHACL so a reviewer can
   read it. The checks actually executed are the SPARQL ASK translations of V1–V4
   in `src/validate.ts`, run by the real SPARQL engine. A real SHACL engine would
