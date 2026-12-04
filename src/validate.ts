@@ -3,13 +3,13 @@
  *
  * Each check is a SPARQL ASK query: true means a violation exists.
  * These are SPARQL translations of rules V1–V4 in shapes/validation.ttl.
- * No SHACL engine ships in @worlds/sdk 0.11.1, @wazoo/sparql-engine 0.5.6, or
- * @wazoo/reasoner 0.4.3 (checked 2026-12-02), so the shape is the
- * specification and these ASK queries are what is actually executed.
+ * The shape is the specification, and these ASK queries are what is actually
+ * executed. @wazootech/worlds-sdk has a SHACL check since 0.11.5
+ * (@wazootech/worlds-sdk/shacl), but this demo does not call it yet.
  * See "What it does not do yet" in README.md for what this translation
  * cannot express.
  */
-import type { WorldsSdk } from "@worlds/sdk";
+import type { WorldsSdk } from "@wazootech/worlds-sdk";
 
 export const EVALUATION_DATE = "2026-11-06";
 

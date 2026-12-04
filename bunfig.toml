@@ -1,7 +1,10 @@
 [install]
 # One-day supply-chain delay.
 minimumReleaseAge = 86400
-
-[install.scopes]
-# JSR packages resolve through JSR's npm compatibility layer.
-"@jsr" = "https://npm.jsr.io"
+# Our own packages are excluded so a just-published release resolves.
+# Bun needs exact names here, not a pattern such as "@wazootech/*".
+minimumReleaseAgeExcludes = [
+  "@wazootech/sparql-engine",
+  "@wazootech/worlds-client",
+  "@wazootech/worlds-sdk",
+]
