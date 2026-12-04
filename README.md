@@ -18,7 +18,7 @@ It names no real customer, partner, or deployment.
 ## Run it
 
 Requires Bun 1.4.5 or newer. No hosted service, no login, no API key. The first run
-downloads the pinned dependencies from JSR, so it needs network once; after that
+downloads the pinned dependencies from npm, so it needs network once; after that
 it runs offline from the installed dependencies. Under 5 minutes, start to finish.
 
 ```sh
@@ -124,25 +124,25 @@ Tests: 5 passed, 0 failed (`bun run test`).
 
 ## Built on
 
-- [`@worlds/sdk@0.11.1`](https://github.com/wazootech/worlds-sdk-ts)
+- [`@wazootech/worlds-sdk@0.11.6`](https://github.com/wazootech/worlds-sdk-ts)
   (`createMemoryWorldsSdk` — in-memory Worlds SDK: quad store + search
   - SPARQL over one shared store), MIT.
-- [`@wazoo/sparql-engine@0.5.6`](https://github.com/wazootech/sparql-engine)
+- [`@wazootech/sparql-engine@0.5.12`](https://github.com/wazootech/sparql-engine)
   (SPARQL 1.1 & 1.2 query and update engine), MIT.
-- [`@wazoo/reasoner@0.4.3`](https://github.com/wazootech/reasoner) was checked
+- [`@wazootech/reasoner@0.4.4`](https://github.com/wazootech/reasoner) was checked
   for validation support and does not provide it (OWL 2 RL materialization
   only). It is not a dependency of this demo.
 
 ## What it does not do yet
 
-- **There is no SHACL engine in this stack.** No SHACL validator ships in
-  `@worlds/sdk` 0.11.1, `@wazoo/sparql-engine` 0.5.6, or `@wazoo/reasoner` 0.4.3
-  (checked by searching all three public repos, 2026-12-02).
-  `shapes/validation.ttl` is the agreed rule written in SHACL so a reviewer can
-  read it. The checks actually executed are the SPARQL ASK translations of V1–V4
-  in `src/validate.ts`, run by the real SPARQL engine. A real SHACL engine would
-  additionally catch `sh:closed` violations and enforce datatypes per property;
-  this translation cannot express those.
+- **This demo does not run a SHACL engine.** `@wazootech/worlds-sdk` has shipped
+  a SHACL check since 0.11.5, in `@wazootech/worlds-sdk/shacl`, but this demo
+  does not call it yet, and neither does the in-memory World it uses (checked
+  with 0.11.6, 2026-12-04). `shapes/validation.ttl` is the agreed rule written in
+  SHACL so a reviewer can read it. The checks actually executed are the SPARQL
+  ASK translations of V1–V4 in `src/validate.ts`, run by the real SPARQL engine.
+  A SHACL engine would additionally catch `sh:closed` violations and enforce
+  datatypes per property; this translation cannot express those.
 - **A deleted fact is gone.** `DELETE DATA` removes the 7 quads of claim C1 from
   the World, and they are not recoverable from the World. There is no tombstone
   in the World itself. The retraction record (`world/retractions.jsonl`) and the
@@ -154,7 +154,8 @@ Tests: 5 passed, 0 failed (`bun run test`).
   the agent system, not just by this demo.
 - **Validation is checked at import time, in a scratch World, not enforced by
   the store.** Nothing in the World stops a client from writing an unchecked
-  quad directly. The gate exists in this demo's flow, not in the SDK.
+  quad directly. The gate exists in this demo's flow, not in the in-memory
+  World.
 - **One scenario, one evaluation date.** Validation uses a fixed evaluation date
   of 2026-11-06. The scenario wall time (~70 ms) is a single run on one machine,
   not a benchmark.

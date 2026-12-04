@@ -1,7 +1,7 @@
 /**
  * runScenario runs the KGC 2027 demo end to end against the real Worlds
- * stack: createMemoryWorldsSdk from jsr:@worlds/sdk@0.11.1, backed by the
- * Wazoo SPARQL engine from jsr:@wazoo/sparql-engine@0.5.6.
+ * stack: createMemoryWorldsSdk from @wazootech/worlds-sdk 0.11.6, backed by
+ * the Wazoo SPARQL engine from @wazootech/sparql-engine 0.5.12.
  *
  * Five steps, in order:
  * 1. Ask — answer two compatibility questions from the seeded World.
@@ -23,8 +23,8 @@
  * claim C1. A deleted fact is not recoverable from the World.
  */
 import { readFile } from "node:fs/promises";
-import { createMemoryWorldsSdk } from "@worlds/sdk/memory";
-import type { WorldsSdk } from "@worlds/sdk";
+import { createMemoryWorldsSdk } from "@wazootech/worlds-sdk/memory";
+import type { WorldsSdk } from "@wazootech/worlds-sdk";
 import { type CheckResult, runValidation } from "./validate.ts";
 
 export const SEED_URL = new URL("../world/seed.ttl", import.meta.url);
