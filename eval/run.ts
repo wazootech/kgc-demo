@@ -94,7 +94,7 @@ these numbers (the retraction timestamp and elapsed time will differ).
   another agent, or in another session, is not in this log and would not
   be found by it.
 - Validation is SPARQL ASK checks (src/validate.ts), not a SHACL engine.
-  @wazootech/worlds-sdk 0.11.6 has a SHACL check, but this demo does not
+  @wazootech/worlds-sdk has a SHACL check, but this demo does not
   call it yet. See "What it does not do yet" in README.md.
 `;
 
