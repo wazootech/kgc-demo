@@ -33,27 +33,29 @@ export const SEED_URL = new URL("../world/seed.ttl", import.meta.url);
 export const CANDIDATE_C2_TURTLE = `
 @prefix ex: <https://demo.wazoo.dev/kgc2027#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-ex:ClaimC2 a ex:CompatibilityClaim ;
-  ex:subject ex:AuroraLaptop ;
+ex:ClaimC2 a schema:Claim ;
+  schema:about ex:AuroraLaptop ;
   ex:object ex:HaloDock ;
   dct:source <https://demo.wazoo.dev/kgc2027/sources/forum-post-8841> ;
-  ex:testReference "FORUM-8841" .
+  schema:citation "FORUM-8841" .
 `;
 
 /** The seven quads of claim C1, exactly as seeded, for DELETE DATA. */
 const CLAIM_C1_DELETE = `
 PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
 PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 DELETE DATA {
-  ex:ClaimC1 a ex:CompatibilityClaim ;
-    ex:subject ex:AuroraLaptop ;
+  ex:ClaimC1 a schema:Claim ;
+    schema:about ex:AuroraLaptop ;
     ex:object ex:Beacon27Monitor ;
     ex:maxRefresh "144"^^xsd:integer ;
     dct:source <https://demo.wazoo.dev/kgc2027/sources/lab-test-2026-10-14> ;
-    ex:validUntil "2027-01-31"^^xsd:date ;
-    ex:testReference "LAB-2026-10-14-07" .
+    schema:expires "2027-01-31"^^xsd:date ;
+    schema:citation "LAB-2026-10-14-07" .
 }`;
 
 export interface Answer {
@@ -128,13 +130,14 @@ async function answerQuestion(
 ): Promise<Answer> {
   const sparql = `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
 PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
 SELECT ?claim ?source ?validUntil ?test ?maxRefresh WHERE {
-  ?claim a ex:CompatibilityClaim ;
-    ex:subject <${subjectIri}> ;
+  ?claim a schema:Claim ;
+    schema:about <${subjectIri}> ;
     ex:object <${objectIri}> ;
     dct:source ?source ;
-    ex:validUntil ?validUntil ;
-    ex:testReference ?test .
+    schema:expires ?validUntil ;
+    schema:citation ?test .
   OPTIONAL { ?claim ex:maxRefresh ?maxRefresh }
 }`;
   const response = (await query(sparql)) as {
@@ -240,7 +243,8 @@ export async function runScenario(): Promise<ScenarioResult> {
   await query(CLAIM_C1_DELETE);
   const claimC1Check = (await query(
     `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
-ASK { ex:ClaimC1 a ex:CompatibilityClaim }`,
+PREFIX schema: <https://schema.org/>
+ASK { ex:ClaimC1 a schema:Claim }`,
   )) as { kind: string; data: { boolean: boolean } };
   const claimC1Gone = !claimC1Check.data.boolean;
   if (!claimC1Gone) throw new Error("Claim C1 survived DELETE DATA.");

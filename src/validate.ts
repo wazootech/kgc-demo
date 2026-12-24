@@ -1,5 +1,5 @@
 /**
- * Validation checks for ex:CompatibilityClaim.
+ * Validation checks for schema:Claim.
  *
  * Each check is a SPARQL ASK query: true means a violation exists.
  * These are SPARQL translations of rules V1–V4 in shapes/validation.ttl.
@@ -37,6 +37,7 @@ export interface CheckResult extends ValidationCheck {
 
 const PREFIXES = `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
 PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 `;
 
@@ -45,7 +46,7 @@ export const VALIDATION_CHECKS: ValidationCheck[] = [
     id: "V1",
     name: "source must be trusted",
     sparql: `${PREFIXES}ASK {
-  ?claim a ex:CompatibilityClaim ; dct:source ?source .
+  ?claim a schema:Claim ; dct:source ?source .
   FILTER (?source NOT IN (
     <https://demo.wazoo.dev/kgc2027/sources/lab-test-2026-10-14>,
     <https://demo.wazoo.dev/kgc2027/sources/vendor-spec-halo-2026-07>,
@@ -57,15 +58,15 @@ export const VALIDATION_CHECKS: ValidationCheck[] = [
     id: "V2",
     name: "validUntil must be present",
     sparql: `${PREFIXES}ASK {
-  ?claim a ex:CompatibilityClaim .
-  FILTER NOT EXISTS { ?claim ex:validUntil ?validUntil }
+  ?claim a schema:Claim .
+  FILTER NOT EXISTS { ?claim schema:expires ?validUntil }
 }`,
   },
   {
     id: "V3",
     name: "validUntil must not have passed",
     sparql: `${PREFIXES}ASK {
-  ?claim a ex:CompatibilityClaim ; ex:validUntil ?validUntil .
+  ?claim a schema:Claim ; schema:expires ?validUntil .
   FILTER (?validUntil < "${EVALUATION_DATE}"^^xsd:date)
 }`,
   },
@@ -73,11 +74,11 @@ export const VALIDATION_CHECKS: ValidationCheck[] = [
     id: "V4",
     name: "subject and object must be known products",
     sparql: `${PREFIXES}ASK {
-  { ?claim a ex:CompatibilityClaim ; ex:subject ?subject .
-    FILTER NOT EXISTS { ?subject a ex:Product } }
+  { ?claim a schema:Claim ; schema:about ?subject .
+    FILTER NOT EXISTS { ?subject a schema:Product } }
   UNION
-  { ?claim a ex:CompatibilityClaim ; ex:object ?object .
-    FILTER NOT EXISTS { ?object a ex:Product } }
+  { ?claim a schema:Claim ; ex:object ?object .
+    FILTER NOT EXISTS { ?object a schema:Product } }
 }`,
   },
 ];
