@@ -1,4 +1,4 @@
-# SHACL shape for ex:CompatibilityClaim — SPECIFICATION ONLY.
+# SHACL shape for schema:Claim — SPECIFICATION ONLY.
 #
 # This file is the agreed rule, written in SHACL so a reviewer can read it.
 # The checks actually executed by this demo are the SPARQL ASK translations of
@@ -15,10 +15,11 @@
 @prefix ex: <https://demo.wazoo.dev/kgc2027#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:CompatibilityClaimShape a sh:NodeShape ;
-  sh:targetClass ex:CompatibilityClaim ;
+  sh:targetClass schema:Claim ;
   # V1: the source must be a trusted source, not an arbitrary post.
   sh:property [
     sh:path dct:source ;
@@ -32,24 +33,24 @@ ex:CompatibilityClaimShape a sh:NodeShape ;
   # V2: a claim without a validity date cannot be believed.
   # V3: a claim whose date has passed cannot be believed.
   sh:property [
-    sh:path ex:validUntil ;
+    sh:path schema:expires ;
     sh:minCount 1 ;
     sh:datatype xsd:date ;
     sh:minInclusive "2026-11-06"^^xsd:date ;
   ] ;
   # V4: both ends of the claim must be known products.
   sh:property [
-    sh:path ex:subject ;
+    sh:path schema:about ;
     sh:minCount 1 ;
-    sh:class ex:Product ;
+    sh:class schema:Product ;
   ] ;
   sh:property [
     sh:path ex:object ;
     sh:minCount 1 ;
-    sh:class ex:Product ;
+    sh:class schema:Product ;
   ] ;
   # A claim must name the test or document behind it.
   sh:property [
-    sh:path ex:testReference ;
+    sh:path schema:citation ;
     sh:minCount 1 ;
   ] .
