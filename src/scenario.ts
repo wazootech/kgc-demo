@@ -25,7 +25,7 @@
 import { readFile } from "node:fs/promises";
 import { createMemoryWorldsSdk } from "@wazootech/worlds-sdk/memory";
 import type { WorldsSdk } from "@wazootech/worlds-sdk";
-import { type CheckResult, runValidation } from "./validate.ts";
+import { type CheckResult, PREFIXES, runValidation } from "./validate.ts";
 
 export const SEED_URL = new URL("../world/seed.ttl", import.meta.url);
 
@@ -43,12 +43,7 @@ ex:ClaimC2 a schema:Claim ;
 `;
 
 /** The seven quads of claim C1, exactly as seeded, for DELETE DATA. */
-const CLAIM_C1_DELETE = `
-PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
-PREFIX dct: <http://purl.org/dc/terms/>
-PREFIX schema: <https://schema.org/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-DELETE DATA {
+const CLAIM_C1_DELETE = `${PREFIXES}DELETE DATA {
   ex:ClaimC1 a schema:Claim ;
     schema:about ex:AuroraLaptop ;
     ex:object ex:Beacon27Monitor ;
@@ -128,10 +123,7 @@ async function answerQuestion(
   subjectIri: string,
   objectIri: string,
 ): Promise<Answer> {
-  const sparql = `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
-PREFIX dct: <http://purl.org/dc/terms/>
-PREFIX schema: <https://schema.org/>
-SELECT ?claim ?source ?validUntil ?test ?maxRefresh WHERE {
+  const sparql = `${PREFIXES}SELECT ?claim ?source ?validUntil ?test ?maxRefresh WHERE {
   ?claim a schema:Claim ;
     schema:about <${subjectIri}> ;
     ex:object <${objectIri}> ;
@@ -242,9 +234,7 @@ export async function runScenario(): Promise<ScenarioResult> {
   // Step 4: retract claim C1.
   await query(CLAIM_C1_DELETE);
   const claimC1Check = (await query(
-    `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
-PREFIX schema: <https://schema.org/>
-ASK { ex:ClaimC1 a schema:Claim }`,
+    `${PREFIXES}ASK { ex:ClaimC1 a schema:Claim }`,
   )) as { kind: string; data: { boolean: boolean } };
   const claimC1Gone = !claimC1Check.data.boolean;
   if (!claimC1Gone) throw new Error("Claim C1 survived DELETE DATA.");

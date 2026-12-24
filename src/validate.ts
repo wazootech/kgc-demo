@@ -35,7 +35,8 @@ export interface CheckResult extends ValidationCheck {
   detail: string;
 }
 
-const PREFIXES = `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
+/** PREFIXES declares the prefixes that every query in this demo uses. */
+export const PREFIXES = `PREFIX ex: <https://demo.wazoo.dev/kgc2027#>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX schema: <https://schema.org/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
